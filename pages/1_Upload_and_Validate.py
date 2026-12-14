@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from core import audit, pipeline, schema, ui
+from core import audit, pipeline, schema, state, ui
 from pathlib import Path
 
 cfg, user = ui.setup("Upload & Validate", "📥")
@@ -19,9 +19,10 @@ def load(raw: pd.DataFrame, source: str) -> None:
     st.session_state["source"] = source
     st.session_state["raw_version"] = st.session_state.get("raw_version", 0) + 1
     st.session_state.pop("worklist_ready", None)
-    valid, quarantine = schema.validate_rows(raw, pipeline.as_of_date(cfg))
+    valid, quarantine = pipeline.validate(raw, cfg, state.exclusion_registry())
     audit.log(user, "", "DATA_LOAD", f"{len(raw)} received / {len(valid)} valid / {len(quarantine)} quarantined",
               f"Loaded {source}", cfg)
+    state.register_exclusions(valid, user, cfg)
 
 
 c1, c2, c3 = st.columns([2, 1, 1])
@@ -55,7 +56,7 @@ if raw is None:
         st.info("Upload a CSV or click **Load sample data** to begin.")
     st.stop()
 
-valid, quarantine = schema.validate_rows(raw, pipeline.as_of_date(cfg))
+valid, quarantine = pipeline.validate(raw, cfg, state.exclusion_registry())
 st.subheader(f"Loaded: {st.session_state['source']}")
 m1, m2, m3 = st.columns(3)
 m1.metric("Rows received", len(raw))

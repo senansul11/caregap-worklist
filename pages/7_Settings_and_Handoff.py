@@ -60,6 +60,22 @@ with tab_settings:
             ui.queue_flash("error", str(e))
         st.rerun()
 
+    st.subheader("Exclusion registry (sticky exclusions)")
+    reg = state.exclusion_registry()
+    st.caption(f"{len(reg)} patient(s) were once recorded as deceased/hospice/transplant/transferred. If a later upload "
+               "says 'active', the row is quarantined as a status reversal. Only the owner can release a patient.")
+    r1, r2 = st.columns(2)
+    rel_id = r1.text_input("Patient ID to release")
+    rel_why = r2.text_input("Reason (required)")
+    if st.button("Release from registry", disabled=not is_owner):
+        try:
+            ok = state.release_exclusion(rel_id, user, rel_why, cfg)
+            ui.queue_flash("success" if ok else "warning",
+                           f"{rel_id} released and audited." if ok else f"{rel_id} is not in the registry.")
+        except ValueError as e:
+            ui.queue_flash("error", str(e))
+        st.rerun()
+
 with tab_handoff:
     st.subheader("Handoff: read this if you are taking over on Friday")
     st.markdown(f"""

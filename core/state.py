@@ -71,3 +71,36 @@ def last_actions() -> dict[str, str]:
         rows = con.execute("SELECT patient_id, action FROM audit_log WHERE action IN "
                            "('APPROVE','SKIP','ESCALATE') ORDER BY id").fetchall()
     return dict(rows)
+
+
+# ---- Sticky exclusion registry ---------------------------------------------
+# Once a patient is seen as deceased/hospice/transplant/transferred, a later upload that says
+# 'active' is NOT trusted (it is quarantined as a status reversal). Only the owner can release.
+def exclusion_registry() -> dict[str, str]:
+    with audit.connect() as con:
+        return dict(con.execute("SELECT patient_id, status FROM exclusion_registry").fetchall())
+
+
+def register_exclusions(valid_df, user: str, cfg: dict) -> int:
+    """Remember every excluded patient in the loaded file. Returns how many were newly added."""
+    from datetime import datetime
+    known = exclusion_registry()
+    new = [(r.patient_id, r.status_flag) for r in valid_df.itertuples() if r.status_flag != "active"
+           and r.patient_id not in known]
+    if new:
+        with audit.connect() as con:
+            con.executemany("INSERT OR IGNORE INTO exclusion_registry VALUES (?,?,?)",
+                            [(p, st, datetime.now().isoformat(timespec="seconds")) for p, st in new])
+        audit.log(user, "", "REGISTRY_ADD", f"{len(new)} patient(s) added to the exclusion registry",
+                  "Excluded patients seen in the loaded file", cfg)
+    return len(new)
+
+
+def release_exclusion(patient_id: str, user: str, reason: str, cfg: dict) -> bool:
+    if not reason.strip():
+        raise ValueError("A reason is required to release a patient from the exclusion registry.")
+    with audit.connect() as con:
+        n = con.execute("DELETE FROM exclusion_registry WHERE patient_id=?", (patient_id.strip(),)).rowcount
+    if n:
+        audit.log(user, patient_id.strip(), "REGISTRY_RELEASE", "released from exclusion registry", reason.strip(), cfg)
+    return bool(n)

@@ -69,8 +69,9 @@ def current_result(cfg: dict):
     raw = st.session_state.get("raw_df")
     if raw is None:
         return None
-    key = (st.session_state.get("raw_version"), audit.config_hash(cfg))
+    registry = state.exclusion_registry()
+    key = (st.session_state.get("raw_version"), audit.config_hash(cfg), tuple(sorted(registry.items())))
     if st.session_state.get("_res_key") != key:
-        st.session_state["_res"] = pipeline.run(raw, cfg)
+        st.session_state["_res"] = pipeline.run(raw, cfg, registry)
         st.session_state["_res_key"] = key
     return st.session_state["_res"]

@@ -70,12 +70,30 @@ class PipelineResult:
     quarantine_df: pd.DataFrame
 
 
-def run(raw: pd.DataFrame, cfg: dict) -> PipelineResult:
-    """Validate the raw upload and decide a status for every received row."""
+def validate(raw: pd.DataFrame, cfg: dict, registry: dict | None = None):
+    """Schema + row checks, plus the sticky-exclusion check: a patient earlier recorded as excluded
+    who now appears as 'active' is quarantined as a status reversal (never trusted silently)."""
     errors = schema.validate_columns(raw)
     if errors:
         raise ValueError("; ".join(errors))
     valid, quarantine = schema.validate_rows(raw, as_of_date(cfg))
+    if registry and len(valid):
+        rev = valid["patient_id"].isin(registry) & (valid["status_flag"] == "active")
+        if rev.any():
+            raw_s = raw.copy().fillna("").astype(str)
+            raw_s["_row"] = range(1, len(raw_s) + 1)
+            moved = raw_s[raw_s["_row"].isin(valid.loc[rev, "_row"])].copy()
+            moved["reasons"] = moved["patient_id"].str.strip().map(
+                lambda p: f"status reversal: earlier recorded as '{registry[p]}', now 'active' "
+                          "(owner must release the patient to accept this)")
+            quarantine = pd.concat([quarantine, moved]).sort_values("_row").reset_index(drop=True)
+            valid = valid[~rev].reset_index(drop=True)
+    return valid, quarantine
+
+
+def run(raw: pd.DataFrame, cfg: dict, registry: dict | None = None) -> PipelineResult:
+    """Validate the raw upload and decide a status for every received row."""
+    valid, quarantine = validate(raw, cfg, registry)
 
     records = []
     for _, row in quarantine.iterrows():

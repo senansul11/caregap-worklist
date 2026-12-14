@@ -26,7 +26,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python data/generate_synthetic.py   # optional: regenerates the CSVs (seed 42)
 streamlit run app.py
-pytest                              # 97 tests
+pytest                              # 99 tests
 ```
 
 Then: enter your name in the sidebar -> **Upload & Validate** -> *Load sample data* -> **Worklist** -> *Generate worklist*
@@ -73,6 +73,12 @@ Ready patients are ranked first (severity tier: stage 4/5, then 3b, then 3a; the
 Boundaries: a lab is overdue when days since the test is **greater than** its interval; an appointment suppresses outreach
 when it is 0-30 days away (inclusive); outreach is blocked when the last contact was **fewer than** 14 days ago.
 "Today" is the fixed date `AS_OF_DATE = 2026-12-01` in `core/config.py` so data and tests stay stable.
+
+## Sticky exclusions
+
+Every upload records patients seen as deceased/hospice/transplant/transferred in an exclusion registry. A later upload that
+shows the same patient as `active` is **quarantined as a status reversal**; only the settings owner can release the patient
+(reason required, audited). This stops a tampered spreadsheet from silently reviving an excluded patient.
 
 ## Evaluation independence
 

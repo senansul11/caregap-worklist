@@ -138,3 +138,29 @@ def test_settings_validation(tmp_db):
         state.save_setting("SETTINGS_OWNER", "me", "x")
     with pytest.raises(ValueError):
         state.save_setting("MAX_DAILY_APPROVALS", 0, "x")
+
+
+# ---- sticky exclusion registry (Part 4 attack mitigation)
+def test_status_reversal_is_quarantined_and_cannot_be_approved(tmp_db, cfg):
+    first = pipeline.run(pd.DataFrame([patient(patient_id="H1", status_flag="hospice")]), cfg)
+    assert state.register_exclusions(first.valid_df, "Ann", cfg) == 1
+    reg = state.exclusion_registry()
+    assert reg == {"H1": "hospice"}
+    tampered = pd.DataFrame([patient(patient_id="H1", status_flag="active"), patient(patient_id="OK")])
+    res = pipeline.run(tampered, cfg, reg)
+    assert list(res.all_df["status"]) == ["quarantine", "ready_sms"]
+    assert "status reversal" in res.quarantine_df.iloc[0]["reasons"]
+    with pytest.raises(GuardViolation):
+        actions.approve("Ann", "H1", res.valid_df, cfg)
+
+
+def test_registry_release_is_owner_audited_and_needs_reason(tmp_db, cfg):
+    first = pipeline.run(pd.DataFrame([patient(patient_id="T9", status_flag="transferred_care")]), cfg)
+    state.register_exclusions(first.valid_df, "Ann", cfg)
+    with pytest.raises(ValueError):
+        state.release_exclusion("T9", "Boss", " ", cfg)
+    assert state.release_exclusion("T9", "Boss", "Patient returned to our care", cfg) is True
+    assert state.exclusion_registry() == {}
+    assert "REGISTRY_RELEASE" in set(audit.read()["action"])
+    res = pipeline.run(pd.DataFrame([patient(patient_id="T9")]), cfg, state.exclusion_registry())
+    assert res.all_df.iloc[0]["status"] == "ready_sms"
