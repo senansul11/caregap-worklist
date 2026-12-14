@@ -30,7 +30,7 @@ E028,Marisol,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,Spanish,active,,,0
 E029,Pat,62,4,true,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A,ready_sms
 E030,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,2027-01-01,,0,1,Coordinator A,ready_sms
 E031,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,2026-11-17,1,1,Coordinator A,ready_sms
-E032,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,2026-10-17,2,1,Coordinator A,ready_sms
+E032,Pat,62,3b,false,2026-02-04,2026-11-01,,555-0110,true,English,active,,2026-10-17,2,1,Coordinator A,ready_sms
 E033,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,false,English,active,,,0,1,Coordinator A,ready_call
 E034,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,Other,active,,,0,1,Coordinator A,ready_call
 E035,Pat,62,3b,false,2026-02-04,2025-10-27,,555-0110,false,Other,active,,,0,1,Coordinator A,ready_call

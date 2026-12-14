@@ -159,7 +159,7 @@ def make_eval() -> pd.DataFrame:
     add("ready_sms", has_diabetes="true", last_a1c_date="", ckd_stage="4")
     add("ready_sms", upcoming_appt_date=ahead(31))                            # boundary: day 31 not suppressed
     add("ready_sms", last_outreach_date=d(14), outreach_attempts_90d=1)       # boundary: exactly 14 days ok
-    add("ready_sms", last_outreach_date=d(45), outreach_attempts_90d=2)       # 2 attempts is below the limit
+    add("ready_sms", last_outreach_date=d(45), outreach_attempts_90d=2, last_uacr_date=d(30))  # 2 attempts is below the limit; ONLY eGFR overdue (catches a wrong stage interval)
     # ready_call
     add("ready_call", consent_sms="false")
     add("ready_call", preferred_language="Other")
