@@ -1,0 +1,10 @@
+caregap.db
+*.db
+__pycache__/
+.venv/
+.pytest_cache/
+report/
+.claude/
+*.pyc
+plan.md
+Project_Spec.md

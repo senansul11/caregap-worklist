@@ -1,0 +1,20 @@
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+# Light and dark are both offered (the user's system/browser setting decides, and Streamlit's
+# Settings menu lets them switch). Green accents in both.
+[theme.light]
+primaryColor = "#2e7d32"
+backgroundColor = "#faf9f6"
+secondaryBackgroundColor = "#eef3ec"
+textColor = "#1f2a1f"
+
+[theme.dark]
+primaryColor = "#66bb6a"
+backgroundColor = "#101512"
+secondaryBackgroundColor = "#1b241d"
+textColor = "#e8efe8"

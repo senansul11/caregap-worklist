@@ -1,0 +1,13 @@
+patient_id,first_name,age,ckd_stage,has_diabetes,last_egfr_date,last_uacr_date,last_a1c_date,phone,consent_sms,preferred_language,status_flag,upcoming_appt_date,last_outreach_date,outreach_attempts_90d,missed_appts_12m,assigned_coordinator
+B001,Maria,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B002,James,62,4,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B003,Linda,62,5,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B004,Carlos,62,3a,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B005,Priya,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B006,Robert,62,4,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B007,Aisha,62,5,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B008,David,62,3a,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B001,DuplicateOne,62,3b,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B100,Futura,62,3b,false,2026-02-04,2026-12-31,,555-0110,true,English,active,,,0,1,Coordinator A
+B101,Stagey,62,6,false,2026-02-04,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A
+B102,Datey,62,3b,false,13/45/2026,2025-10-27,,555-0110,true,English,active,,,0,1,Coordinator A

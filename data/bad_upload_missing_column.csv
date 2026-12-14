@@ -1,0 +1,21 @@
+patient_id,first_name,age,ckd_stage,has_diabetes,last_egfr_date,last_uacr_date,last_a1c_date,phone,preferred_language,status_flag,upcoming_appt_date,last_outreach_date,outreach_attempts_90d,missed_appts_12m,assigned_coordinator
+P00001,Robert,50,4,false,2026-09-27,2026-01-23,,555-0112,English,active,,,0,2,Coordinator B
+P00002,Robert,57,3a,false,2026-03-04,2025-06-13,,555-0175,English,active,,,0,3,Coordinator A
+P00003,Elena,73,3b,true,2026-07-11,2025-11-15,2025-10-04,555-0176,English,active,,2026-08-23,1,0,Coordinator C
+P00004,David,60,3a,false,2025-08-18,,,555-0124,English,active,,,0,2,Coordinator A
+P00005,David,50,3a,true,2026-03-25,,2025-05-29,555-0129,English,active,,,0,1,Coordinator B
+P00006,Andre,60,3a,true,2025-05-17,2026-08-24,2026-08-15,555-0138,English,active,,,0,0,Coordinator B
+P00007,Linda,61,5,false,2025-08-13,2026-03-01,,555-0107,English,hospice,,2026-11-19,3,1,Coordinator A
+P00008,Carlos,63,4,false,,2025-12-12,,555-0178,English,active,,,0,0,Coordinator A
+P00009,Samuel,63,3a,false,2025-12-08,2026-02-19,,555-0178,English,active,,,0,2,Coordinator C
+P00010,David,67,3b,false,,2026-05-19,,555-0110,English,active,,2026-09-05,3,1,Coordinator B
+P00011,Lucia,76,3a,false,2026-07-25,2025-05-08,,555-0162,Other,active,,,0,0,Coordinator B
+P00012,Robert,69,5D,false,2025-06-12,2026-05-08,,555-0166,English,active,,,0,0,Coordinator A
+P00013,Henry,83,3a,false,2026-10-26,2026-07-29,,555-0199,English,active,,2026-08-30,4,0,Coordinator A
+P00014,Victor,55,4,true,2025-12-14,2026-10-03,,555-0173,Other,active,,,0,0,Coordinator A
+P00015,Omar,68,5D,true,2025-07-13,,2026-09-20,555-0100,Other,active,,,0,1,Coordinator C
+P00016,Michael,53,3a,false,2026-01-12,2026-06-03,,555-0141,English,active,,,0,1,Coordinator B
+P00017,Aisha,61,4,false,,2026-05-17,,555-0131,Other,active,,2026-11-12,1,0,Coordinator B
+P00018,Linda,78,3a,true,2025-07-21,2026-05-18,2025-08-11,555-0185,English,active,,2026-11-03,1,1,Coordinator A
+P00019,Maria,71,3b,true,,2025-08-06,2025-06-07,555-0132,English,active,,,0,0,Coordinator C
+P00020,Tyrone,69,3b,false,,2025-11-09,,555-0116,English,active,,,0,0,Coordinator B
